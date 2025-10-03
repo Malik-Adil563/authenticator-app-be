@@ -23,7 +23,11 @@ authenticator.options = {
 // ---------------- MongoDB (Temporary In-Memory) ---------------- //
 async function connectDB() {
   try {
-    const mongod = await MongoMemoryServer.create();
+    const mongod = await MongoMemoryServer.create({
+      binary: {
+        version: "7.0.5"
+      }
+    });
     const uri = mongod.getUri();
     await mongoose.connect(uri, {
       useNewUrlParser: true,
@@ -34,6 +38,7 @@ async function connectDB() {
     console.error('❌ MongoDB connection error:', err);
   }
 }
+
 connectDB();
 
 // ---------------- Schema ---------------- //
